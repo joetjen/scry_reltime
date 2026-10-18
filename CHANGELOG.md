@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Licensed under the Apache License 2.0 (`Apache-2.0`); it was MIT.
+
 ### Added
 
 - The `relational` + `time-series` composite kind -- a thin delegate, not a fused executor: `Scry.Reltime.parse/1`/`Scry.Reltime.Executor.run/5` both call straight through to `Scry.TimeSeries.parse/1`/`Scry.TimeSeries.Executor.run/5`. `relational` is a degenerate kind (no EP1/EP2 grammar/execution vocabulary of its own) and `Scry.TimeSeries.Executor.run/5` already lowers every `LAST` occurrence anywhere in a query's own tree -- including inside a nested/correlated `SELECT` body item, recursively -- into an ordinary `WHERE` predicate before `Scry.Core.Executor.run/4`'s own fully generic correlation/`WITH`/combinator machinery ever sees the tree. There is nothing left to build.
